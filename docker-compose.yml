@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    # This image includes standard Postgres + the pgvector extension
+    image: ankane/pgvector:latest
+    container_name: aura_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: aura_admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: aura_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
